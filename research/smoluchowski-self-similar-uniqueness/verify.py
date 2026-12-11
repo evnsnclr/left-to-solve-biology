@@ -44,6 +44,7 @@ def verify(directory, st, digest, files):
         source = (HERE / file).read_text(encoding="utf-8")
         targets = set(re.findall(r"^#print axioms (\S+)$", source, re.M))
         require(targets, "No audit targets in " + file)
+        require(not re.search(r"(?m)\b(sorry|admit|native_decide|axiom)\b", source), "Prohibited placeholder or axiom in " + file)
         print("Checking", file, flush=True)
         shutil.copyfile(HERE / file, directory / file)
         result = subprocess.run(lean + [file], cwd=directory, env=env,
@@ -69,12 +70,12 @@ def main():
     print(version, "\nMathlib", rev, flush=True)
     st = HERE / ST if (HERE / ST).is_file() else Path.cwd() / ST
     with tempfile.TemporaryDirectory(prefix="quarter-check-") as tmp:
-        verify(Path(tmp) / "quarter", st, HASH, ["QuarterMoment.lean", "Bounds.lean"])
+        verify(Path(tmp) / "quarter", st, HASH, ["QuarterMoment.lean", "Bounds.lean", "QuarterUniqueness.lean"])
         if args.pr90:
             verify(Path(tmp) / "review", args.pr90.resolve(), PR90_HASH, ["Refute90.lean"])
         else:
             print("PR 90 test skipped. Supply --pr90 to run it.")
-    print("Listed auxiliary theorems passed. No unconditional uniqueness proof is checked.")
+    print("Checked the listed theorems, including log_profile_unique and reduction. The premise IsProfile -> ImageLaws remains open in Lean.")
 
 
 if __name__ == "__main__":

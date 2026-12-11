@@ -18,8 +18,32 @@ Checking Bounds.lean
 'QuarterBounds.energy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QuarterBounds.scalar_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QuarterBounds.transform_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QuarterUniqueness.lean
+'QuarterComparison.future_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.past_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.W_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.W_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.rate_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.budget_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.gamma_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.moment_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.Model.rescaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.past_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.past_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.logKernel_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.log_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.log_profile_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.laplace_integer_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.cut_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.U_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.logU_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuarterComparison.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
 Compiling statement 507edf8dd798 (one placeholder expected)
 Statements/smoluchowski-self-similar-uniqueness.lean:44:8: warning: declaration uses `sorry`
 Checking Refute90.lean
 'neg_pr90' depends on axioms: [propext, Classical.choice, Quot.sound]
-Listed auxiliary theorems passed. No unconditional uniqueness proof is checked.
+Checked the listed theorems, including log_profile_unique and reduction. The premise IsProfile -> ImageLaws remains open in Lean.
