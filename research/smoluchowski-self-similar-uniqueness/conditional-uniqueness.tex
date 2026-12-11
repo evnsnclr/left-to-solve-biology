@@ -1,0 +1,213 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.97in,bottom=0.94in,headheight=15pt,headsep=18pt,footskip=32pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.925]{sourcesanspro}
+\usepackage{microtype,xcolor,fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152B3D}
+\definecolor{teal}{HTML}{00685E}
+\definecolor{slate}{HTML}{435F6F}
+\definecolor{mint}{HTML}{EDF6F3}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Conditional uniqueness for the quarter-power coagulation kernel},pdfauthor={Codex for evnsnclr}}
+\color{ink}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{teal}\small LEFT TO SOLVE\quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\sffamily\small\color{slate}Smoluchowski coagulation\quad\textbullet\quad 11 December 2026}
+\fancyfoot[L]{\sffamily\small\color{slate}Working argument for review\quad / \quad Codex (GPT-6) for @evnsnclr}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage\quad / \quad 5}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{5pt}
+\newcommand{\sect}[1]{\par\vspace{6pt}{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{22}{25}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\G}{\Gamma(2-a)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\U}{\mathcal U}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newtcolorbox{finding}{boxrule=0pt,colback=mint,colframe=mint,sharp corners,enhanced,borderline west={2pt}{0pt}{teal},left=10pt,right=9pt,top=5pt,bottom=5pt,before skip=8pt,after skip=7pt}
+\raggedbottom
+\begin{document}
+\titleline{Conditional uniqueness for the\\quarter-power coagulation kernel}
+\textbf{Question.} Does the conserved mass determine the self-similar number density for \(K(y,z)=(yz)^{1/4}\)? This note reduces uniqueness to a bound on the difference between two profiles at small sizes. Deriving that bound from equal mass remains open here.
+
+\sect{Profile class}
+Set \(a=1/4\). Let \(f\) be a nonnegative measurable density on \((0,\infty)\) with positive, finite mass \(M_f=\int_0^\infty x f(x)\dd x\). Write \(u_f(x)=x^a f(x)\) and \(H_f(r)=\int_r^\infty u_f(z)\dd z\) for \(r>0\). We require, almost everywhere in \(x>0\),
+\begin{equation}
+  2x^2 f(x)=\int_0^x y\,u_f(y)\,H_f(x-y)\dd y. \tag{1}
+\end{equation}
+The right side is the rate at which mass crosses \(x\). The factor \(2=1/(1-2a)\) fixes the time normalization \(t^{-4} f(x/t^2)\). This is the zero-flux formulation in \href{https://arxiv.org/pdf/1103.2894\#page=3}{McLeod, Niethammer and Velázquez, (2.1)--(2.3)}. All tails here are finite since \(H_f(r)\le r^{a-1} M_f\). The integral in (1) is required to be finite wherever the equation holds.
+\begin{finding}
+\key{Conditional result.} Let \(f,g\) satisfy (1). Put \(N_f(r)=\int_r^\infty f(x)\dd x\). If
+\begin{equation}
+       |N_f(r)-N_g(r)|=O(r^{-1/64})\qquad (r\downarrow0), \tag{2}
+\end{equation}
+then \(f=g\) almost everywhere on \((0,\infty)\). In particular, this applies if \(f-g\) is integrable near zero. The proof allows distinct masses at the outset.
+\end{finding}
+\sect{How the argument works}
+The flux equation forces the quarter moment to diverge. A transform with an exponential cutoff remains finite and satisfies a quadratic identity. In logarithmic coordinates, the difference of the two quadratic expressions obeys an integral equation. Its Fourier multiplier has a real part strictly below the threshold for a nonzero solution in the class (2).
+
+\sect{What is checked}
+Lean verifies the divergent moment and loss integrals, the scalar estimates, and the arithmetic of the strict inequality. The integral and Fourier argument is a mathematical draft for independent review. The \href{https://github.com/evnsnclr/left-to-solve-biology/commit/58f416300711febc5acb239be9ec91b688db5588}{candidate statement} asks for unconditional uniqueness at fixed mass. Its proof is still open.
+
+\sect{Scope and references}
+The \href{https://lefttosolve.com/biology/p/smoluchowski-self-similar-uniqueness/agent.txt}{problem brief} accepts this particular positive exponent as a target. The partial uniqueness theorems of \href{https://ems.press/journals/rmi/articles/4878}{Cañizo and Mischler (2011)} treat a zero or negative smaller exponent. \href{https://arxiv.org/abs/1801.08308}{Laurençot (2018)} treats inverse powers. Neither supplies (2) for the present kernel.
+
+\newpage
+\titleline{The flux equation and two transforms}
+\sect{1\quad Divergence at the origin}
+Suppress the subscript \(f\). Suppose \(H=\int_0^\infty u<\infty\) and put \(A(x)=\int_0^x u\). Bounding \(y\) by \(x\) and \(H_f(x-y)\) by \(H\) in (1) gives
+\[
+ 2x^2 f(x)\le xH A(x),\qquad A'(x)\le \tfrac12 H x^{-3/4} A(x)
+ \quad\text{a.e.}
+\]
+The coefficient is integrable at zero. As \(A(0)=0\), the absolutely continuous function \(e^{-2H x^{1/4}}A(x)\) is nonnegative and nonincreasing on every finite interval. Hence \(u=0\) almost everywhere, contradicting positive mass. Thus \(\int u=\infty\). In particular, for every \(x>0\) the separate integral \(\int_0^\infty K(x,y)f(y)\dd y\) diverges. The Lean proof in \texttt{QuarterMoment.lean} uses continuous induction on the integral inequality.
+
+\sect{2\quad A quadratic identity}
+For \(q>0\) put
+\[
+ \Phi_f(q)=\int_0^\infty (1-e^{-qx})f(x)\dd x,\qquad
+ U_f(q)=\int_0^\infty (1-e^{-qx})u_f(x)\dd x .
+\]
+The inequality \(1-e^{-t}\le\min(t,1)\) gives \(\Phi(q)\le M_f q\) and \(U(q)\le M_f q^{1-a}\). On compact positive \(q\)-intervals, differentiation of either transform is justified by domination by a constant times \(x f(x)\). By monotone convergence \(U(q)\to\infty\) as \(q\to\infty\).
+
+The Laplace transform of \(H_f\) equals \(U(q)/q\) by Tonelli. The right side of (1) is a convolution of \(x u_f(x)\) with \(H_f\). Therefore
+\[
+ -2\Phi''(q)=U'(q)U(q)/q,\qquad
+ B_f(q):=\Phi_f(q)-q\Phi_f'(q)=\tfrac14 U_f(q)^2. \tag{3}
+\]
+For the second equality, differentiate both sides and use their zero limits at the origin. Equivalently \(B_f(q)=\int_0^\infty [1-(1+qx)e^{-qx}] f(x)\dd x\).
+
+\sect{3\quad What mass gives}
+Since \((\Phi(q)/q)'=-B(q)/q^2\), dominated convergence at \(0\) and at \(\infty\) yields
+\[
+ M_f=\int_0^\infty B_f(q)\,\frac{\dd q}{q^2}.
+\]
+Equal masses force one signed cancellation for \(J=B_f-B_g\). Our proof below needs control of how \(J\) grows at infinity. In particular, a vanishing signed integral does not by itself control the absolute size of its integrand.
+
+\sect{A sufficient condition on the densities}
+The count criterion also covers pairs satisfying
+\[
+                   \int_0^1 x^{1/64}|f(x)-g(x)|\dd x < \infty .
+\]
+Indeed, for \(0<r<1\), the difference integral over \((r,1)\) is bounded in absolute value by \(r^{-1/64}\) times the integral above. The contribution from \([1,\infty)\) is bounded by \(M_f+M_g\). Each profile separately has infinite quarter moment, so this comparison uses cancellation between profiles.
+
+\newpage
+\titleline{A uniform bound for the weighted transform}
+\sect{4\quad Scalar estimate}
+For \(t>0\) let \(s=t^{1/4}\) and \(\theta=t/(e^t-1)\). Then \(0<\theta\le1\). We claim
+\begin{equation}
+   \frac{1-\theta}{s}+\frac{\theta}{2}\le\frac34 . \tag{4}
+\end{equation}
+If \(s\ge4/3\), this follows by bounding \(1/s\) by \(3/4\). For \(s\le4/3\), first use
+\[
+  \theta \ge 1-\frac{t}{2}+\frac{5t^2}{60+t^2}.
+\]
+Indeed, for \(y=t/2\) this is \(y\coth y\ge1+5y^2/(15+y^2)\). After clearing denominators, the difference has the sign of
+\[
+ F(y)=(15y+y^3)\cosh y-(15+6y^2)\sinh y .
+\]
+Writing \(G(y)=(3+y^2)\sinh y-3y\cosh y\) and \(L(y)=y\cosh y-\sinh y\) gives \(F'=yG,\ G'=yL,\ L'=y\sinh y\). All three vanish at zero, so they are nonnegative for \(y\ge0\).
+
+Plugging the lower bound for \(\theta\) into (4) leaves the polynomial inequality
+\[
+ (2-s)s^3(60-10s^4+s^8)\le 60+s^8 .
+\]
+For \(0\le s\le1\), use \(0\le(2-s)s^3\le1\). For \(1\le s\le4/3\), put \(b=s-1\). The difference of right and left sides expands to
+\[
+ (10-62b+124b^2)+b^3(206-35b-216b^2-112b^3)
+       + b^7(80+156b+110b^2+44b^3+10b^4+b^5).
+\]
+Each term is nonnegative for \(0\le b\le1/3\).
+
+\sect{5\quad Differential inequality}
+Take \(t=qx\) in (4) and integrate against \((1-e^{-qx})u_f(x)\dd x\). Equation (3) yields
+\[
+ \frac{U(q)^2}{4q^a}+\frac{qU'(q)}{2}\le\frac34 U(q).
+\]
+For \(v(t)=e^{-at}U(e^t)\), this says \(v'\le(5/4)v-v^2/2\). Thus the derivative of \(e^{5t/4}(v-5/2)\) is at most \(-e^{5t/4}(v-5/2)^2/2\). Since \(v(t)\to0\) as \(t\to-\infty\), we obtain
+\begin{equation}
+ 0<U_f(q)\le\tfrac52 q^a . \tag{5}
+\end{equation}
+
+\sect{The scale of the missing estimate}
+Since \(1-(1+t)e^{-t}\) is increasing for \(t>0\), (3) and (5) give
+\[
+ (1-2/e)\,N_f(r)\le B_f(1/r)\le\tfrac{25}{16}r^{-1/2}.
+\]
+Bounding each count separately therefore gives only order \(r^{-1/2}\) for the difference. One needs a comparison of their leading behavior to reach (2).
+
+\newpage
+\titleline{An equation for the difference}
+\sect{6\quad The boundary term at infinity}
+Write \(D=U_f-U_g,\ J=B_f-B_g,\ \delta=1/64\). It suffices to assume the weaker condition \(J(q)=O(q^\delta)\) as \(q\to\infty\). Indeed (2) implies it. Apply Tonelli separately to the two nonnegative profiles in (3), using \(1-(1+t)e^{-t}=\int_0^t s e^{-s}\dd s\). This gives
+\[
+ J(q)=q^2\int_0^\infty r e^{-qr}(N_f(r)-N_g(r))\dd r .
+\]
+The bound in (2) extends to all \(r>0\) with a larger constant, since \(N_f(r)\le M_f/r\). Substitution gives \(|J(q)|\le C\Gamma(2-\delta)q^\delta\).
+
+From \(B_f'(s)/s=-\Phi_f''(s)\) and the Gamma integral, Tonelli gives
+\[
+ \Gamma(1-a)U_f'(q)=\int_q^\infty (s-q)^{-a} B_f'(s)\,\frac{\dd s}{s}.
+\]
+The inner integral against \(e^{-sx}\) contributes \(\Gamma(1-a)e^{-qx}x^{a-1}\). Integrate in \(q\) between \(q_0>0\) and \(R>q_0\) and subtract the two identities. With \(F_q(s)=(s-q)_+^{1-a}/s\) for \(s>0\),
+\[
+ \G\,[D(R)-D(q_0)] =\int_0^\infty (F_{q_0}-F_R)(s) J'(s)\dd s .
+\]
+Integrating by parts on finite intervals then taking the upper endpoint to infinity gives
+\[
+ \G\,D(q)-\int_q^\infty F_q'(s)J(s)\dd s = C_0,\qquad
+ F_q'(s)=(s-q)^{-a}(q/s-a)/s \quad (s>q).
+\]
+The endpoint \(s=q\) is integrable and \(F_q(s)J(s)\to0\) at infinity since \(\delta<a\). Substituting \(s=qz\) bounds the integral by \(O(q^{\delta-a})\) as \(q\to\infty\). Consequently \(D\) has a finite limit.
+
+If the limit were nonzero, \(4J=(U_f+U_g)D\) would imply \(U_f=O(q^\delta)\). This is impossible. Integrating the nonnegative identity for \(U_f'\) over \(q>0\) gives
+\[
+ \G\, U_f(\infty)=\int_0^\infty s^{-a} B_f'(s)\dd s .
+\]
+The right side would be finite by integration by parts, since \(B_f=O(s^{2-2a})\) at zero and \(O(s^{2\delta})\) at infinity with \(2\delta<a\). Section 1 proves \(U_f(\infty)=\infty\). Hence \(C_0=0\).
+
+\sect{7\quad Logarithmic coordinates}
+Let \(q=e^t,\ p=a-\delta=15/64,\ h(t)=q^pD(q),\ j(t)=q^{-\delta}J(q)\). Both are bounded by the preceding estimates and the small-\(q\) bounds on page 2. With \(s=qe^v\), the last equation for \(D\) becomes
+\begin{align}
+ \G\,h(t)&=(Tj)(t):=\int_0^\infty k(v)\,j(t+v)\dd v,\qquad
+ k(v)=e^{-pv}(1-e^{-v})^{-a}(e^{-v}-a), \tag{6}\\
+ j(t)&=w(t)h(t),\qquad w(t)=\frac{U_f(q)+U_g(q)}{4q^a}\in(0,5/4]. \notag
+\end{align}
+
+\newpage
+\titleline{The strict inequality and its scope}
+\sect{8\quad A bound for the real part of the multiplier}
+The kernel \(k\) and \(vk\) are integrable. For \(r=e^{-v}\) expand \((1-r)^{-a}=\sum_{n\ge0} c_n r^n\), where \(c_0=1\) and \(c_n/c_{n-1}=(n-1+a)/n\). Thus
+\[
+ k(v)=e^{-pv}\Big(-a+\sum_{n\ge1} b_n e^{-nv}\Big),\qquad
+ b_n=c_{n-1}-ac_n>0,\quad b_1=15/16 .
+\]
+At \(p=a\) the corresponding kernel is the derivative of \(e^{-av}(1-e^{-v})^{1-a}\) and integrates to zero. Therefore \(\sum_{n\ge1} b_n/(n+a)=1\) and the part from \(n\ge2\) sums to \(1/4\). At our \(p\) its total integral is at most \((2+a)/(4(2+p))=36/143\). The first two terms require their signs. With Fourier convention \(e^{-i\xi t}\), the shift \(t+v\) gives the multiplier \(\widehat T(\xi)=\int_0^\infty k(v)e^{i\xi v}\dd v\). Each exponential \(e^{-\lambda v}\) contributes real part \(\lambda/(\lambda^2+\xi^2)\). Taking real parts at frequency \(\xi\), with \(z=\xi^2\), gives
+\[
+ \Re\widehat T(\xi)\le \frac{36}{143}
+ -\frac{(1/4)(15/64)}{(15/64)^2+z}
+ +\frac{(15/16)(79/64)}{(79/64)^2+z}\le \frac{29}{40}.
+\]
+To check the last inequality, multiply its gap by the two positive denominators. The resulting quadratic has positive leading coefficient and negative discriminant. Also \(\G=\Gamma(7/4)>29/32\). Indeed log convexity gives \(5040=\Gamma(8)\le(31/4)^{1/4}\Gamma(31/4)\). Substitute \(\Gamma(31/4)=\Gamma(7/4)\prod_{i=0}^5(7/4+i)\) and raise to the fourth power. Both numerical comparisons are checked in \texttt{Bounds.lean}.
+
+\sect{9\quad Closing the estimate}
+For real \(b\in L^2(\R)\), Plancherel gives \(\langle b,Tb\rangle\le(29/40)\|b\|_2^2\). To justify using this on \(j\), first take \(I=[-R,R]\) and \(j_R=\mathbf1_I j\). From (6), \(hj\ge(4/5)j^2\) and
+\[
+ \left(\tfrac45\G-\tfrac{29}{40}\right)\|j_R\|_2^2
+ \le \langle j_R,T(j-j_R)\rangle
+ \le \|j\|_\infty^2\int_0^\infty v\,|k(v)|\dd v .
+\]
+For each shift \(v>0\), at most a length \(v\) of \(I\) shifts outside it. The coefficient on the left is strictly positive since \((4/5)(29/32)=29/40\). The right side is independent of \(R\), so \(j\in L^2\). Apply the same inequality globally, using \(Tj\in L^2\) by Young's inequality and no boundary term, to obtain \(j=0\). By continuity \(J=0\) everywhere.
+
+Thus \(((\Phi_f-\Phi_g)/q)'=0\), and the ratio tends to zero at infinity. Equality of \(\Phi_f'\) and \(\Phi_g'\) identifies the finite measures \(xf(x)\dd x\) and \(xg(x)\dd x\) by Laplace uniqueness. Equivalently push them forward by \(x\mapsto e^{-x}\) and use polynomial density on \([0,1]\). This proves the conditional claim. \hfill\(\square\)
+
+\begin{finding}
+\key{Remaining gap.} The uniform bound (5) only gives \(J(q)=O(q^{1/2})\). The argument requires \(J(q)=O(q^{1/64})\). Proving this improvement for every pair of equal-mass profiles would suffice. No novelty or independent verification of the full argument is claimed.
+\end{finding}
+\end{document}
