@@ -1,49 +1,31 @@
 Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-Compiling statement c536646f2b98 (one placeholder expected)
+c536646f2b9853167637c1d3fb65b0d66b33bae435e31e0e7f390a8f11f6f72d Statements/smoluchowski-self-similar-uniqueness.lean
+c3120f4ae539ff54e1bfc85d37ea1edbc1e6b01b8829300b458eddb1c708280a proofs/smoluchowski-self-similar-uniqueness.lean
+2164cb06a152f9ab70126fed9d99e4a2e13354d84e6c96d66f16e271b0219054 Direct.lean
+
+1. Exact candidates. One placeholder in the statement file is expected.
+Compiling Statements/smoluchowski-self-similar-uniqueness.lean
 Statements/smoluchowski-self-similar-uniqueness.lean:44:8: warning: declaration uses `sorry`
-Checking QuarterMoment.lean
-'Bio.smoluchowski_self_similar_uniqueness.symmetric_loss_diverges' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'Bio.smoluchowski_self_similar_uniqueness.quarter_moment_diverges' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'Bio.smoluchowski_self_similar_uniqueness.loss_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Bounds.lean
-'QuarterBounds.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterBounds.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterBounds.multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterBounds.gamma_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterBounds.energy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterBounds.scalar_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterBounds.transform_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking QuarterUniqueness.lean
-'QuarterComparison.future_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.past_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.W_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.W_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.rate_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.budget_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.gamma_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.moment_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.Model.rescaled' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.past_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.past_test' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.logKernel_split' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.log_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.log_profile_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.laplace_integer_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.cut_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.U_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.logU_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
-'QuarterComparison.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
-Compiling statement 507edf8dd798 (one placeholder expected)
-Statements/smoluchowski-self-similar-uniqueness.lean:44:8: warning: declaration uses `sorry`
-Checking Refute90.lean
-'neg_pr90' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked the listed theorems, including log_profile_unique and reduction. The premise IsProfile -> ImageLaws remains open in Lean.
+Compiling proofs/smoluchowski-self-similar-uniqueness.lean
+Bio.smoluchowski_self_similar_uniqueness.proof : ∀ (M : ℝ),
+  0 < M →
+    ∀ (f g : ℝ → ℝ),
+      Bio.smoluchowski_self_similar_uniqueness.IsProfile M f →
+        Bio.smoluchowski_self_similar_uniqueness.IsProfile M g → f =ᵐ[MeasureTheory.volume.restrict (Set.Ioi 0)] g
+'Bio.smoluchowski_self_similar_uniqueness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay of the new declarations with leanchecker
+replaying proofs.«smoluchowski-self-similar-uniqueness»
+
+2. Direct type, no statement import and no placeholder.
+Compiling Direct.lean
+Bio.smoluchowski_self_similar_uniqueness.proof : ∀ (M : ℝ),
+  0 < M →
+    ∀ (f g : ℝ → ℝ),
+      Bio.smoluchowski_self_similar_uniqueness.IsProfile M f →
+        Bio.smoluchowski_self_similar_uniqueness.IsProfile M g → f =ᵐ[MeasureTheory.volume.restrict (Set.Ioi 0)] g
+'Bio.smoluchowski_self_similar_uniqueness.proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay of the new declarations with leanchecker
+replaying Direct
+
+Both versions passed compilation, the axiom audit and kernel replay.
